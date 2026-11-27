@@ -642,7 +642,7 @@ export default function BarberHubScreen({ navigation }) {
           <View style={styles.activeBadgeRow}>
             <View style={[styles.liveDot, activeBooking.status === 'in_progress' ? styles.inProgressDot : styles.confirmedDot]} />
             <Text style={styles.activeEyebrow}>
-              {activeBooking.status === 'in_progress' ? '✂️ SERVICE IN PROGRESS' : 'ACTIVE BOOKING • AWAITING PIN'}
+              {activeBooking.status === 'in_progress' ? '🚜 FIELDWORK IN PROGRESS' : 'ACTIVE DISPATCH • AWAITING FIELD PIN'}
             </Text>
             <Text style={styles.activeId}>#{activeBooking.id}</Text>
           </View>
@@ -650,7 +650,7 @@ export default function BarberHubScreen({ navigation }) {
             {activeBooking.first_name} {activeBooking.last_name}
           </Text>
           <Text style={styles.activeService}>
-            ✂️ {activeBooking.service_name || 'Executive Haircut'} • ${(activeBooking.total_amount || activeBooking.service_price || '25.00')}
+            🚜 {activeBooking.service_name || 'Tractor Ploughing & Ridging'} • ${(activeBooking.total_amount || activeBooking.service_price || '40.00')}
           </Text>
           {activeBooking.phone ? (
             <Text style={styles.activeMeta}>📞 {activeBooking.phone}</Text>
@@ -672,8 +672,8 @@ export default function BarberHubScreen({ navigation }) {
                 />
               ) : null}
               <View style={{ flex: 1, paddingLeft: activeBooking.reference_photo ? 10 : 0 }}>
-                <Text style={styles.activeStyleLabel}>✂️ Client Style & Instructions:</Text>
-                <Text style={styles.activeStyleNotes}>{activeBooking.notes || 'Reference Photo Attached'}</Text>
+                <Text style={styles.activeStyleLabel}>🚜 Farm Acreage, Soil & Field Notes:</Text>
+                <Text style={styles.activeStyleNotes}>{activeBooking.notes || 'Field Photo Attached'}</Text>
               </View>
             </View>
           )}
@@ -687,7 +687,7 @@ export default function BarberHubScreen({ navigation }) {
                   setPinModalVisible(true);
                 }}
               >
-                <Text style={styles.startWithPinButtonText}>🔑 Enter PIN to Start Cut</Text>
+                <Text style={styles.startWithPinButtonText}>🔑 Enter PIN to Start Fieldwork</Text>
               </TouchableOpacity>
             ) : (
               <TouchableOpacity
@@ -698,7 +698,7 @@ export default function BarberHubScreen({ navigation }) {
                 {completingBooking ? (
                   <ActivityIndicator color="#FFF" size="small" />
                 ) : (
-                  <Text style={styles.completeButtonText}>✓ Finish Cut & Complete</Text>
+                  <Text style={styles.completeButtonText}>✓ Finish Fieldwork & Complete</Text>
                 )}
               </TouchableOpacity>
             )}

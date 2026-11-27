@@ -68,42 +68,42 @@ export default function TrackBarberScreen({ route, navigation }) {
 
   const getStatusCopy = () => {
     if (status === 'in_progress') {
-      return `PIN verified! ${barber.name} has started your haircut service in the chair.`;
+      return `Field PIN verified! ${barber.name} has started mechanization work on your farmland.`;
     }
 
     if (status === 'confirmed') {
-      return `Confirmed. Head to ${barber.name}'s shop and share your 4-digit PIN to begin.`;
+      return `Dispatch confirmed. Meet ${barber.name} at your farm gate and share your 4-digit Field PIN to start work.`;
     }
 
     if (status === 'cancelled') {
-      return 'This request was declined. You can go back and request another barber.';
+      return 'This dispatch request was declined. You can go back and request another nearby equipment operator.';
     }
 
     if (status === 'completed') {
-      return 'This booking is complete. Thanks for using TrimRide.';
+      return 'Fieldwork is complete. Thanks for farming with AgriRide.';
     }
 
-    return 'We are still waiting for the barber to respond to your request.';
+    return 'Waiting for the tractor / equipment operator to accept your acreage dispatch request.';
   };
 
   const getHeadline = () => {
     if (status === 'in_progress') {
-      return `Haircut In Progress ✂️`;
+      return `Fieldwork In Progress 🚜`;
     }
 
     if (status === 'confirmed') {
-      return `Head to ${barber.name}'s shop`;
+      return `${barber.name} Dispatched to Farm`;
     }
 
     if (status === 'completed') {
-      return `${barber.name} completed your booking`;
+      return `${barber.name} completed your fieldwork`;
     }
 
     if (status === 'cancelled') {
       return `${barber.name} could not take this request`;
     }
 
-    return `Waiting on ${barber.name}`;
+    return `Awaiting ${barber.name}`;
   };
 
   const getStatusToneStyle = () => {

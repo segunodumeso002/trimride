@@ -6,19 +6,19 @@ import { useAppMode } from '../../context/AppModeContext';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 
 const COMPLIMENT_OPTIONS = [
-  '🔥 Cleanest Fade',
-  '⚡ Punctual Dispatch',
-  '💈 Great Shop Vibe',
-  '✂️ Precision Detail',
-  '🤝 Supreme Service',
-  '🗣️ Awesome Conversation',
+  '🚜 Deep Even Ploughing',
+  '⚡ On-Time Field Arrival',
+  '🌾 Zero-Loss Harvesting',
+  '⛽ Fuel-Efficient Operator',
+  '🛸 Precision Spraying',
+  '🤝 Cooperative Friendly',
 ];
 
 export default function ReviewBarberScreen({ route, navigation }) {
-  const { bookingId = 1, barberName = 'Featured Barber', service = 'Premium Fade', barberId = 1 } = route?.params || {};
+  const { bookingId = 1, barberName = 'Featured Operator', service = 'Tractor Ploughing', barberId = 1 } = route?.params || {};
   const { token } = useAppMode();
   const [rating, setRating] = useState(5);
-  const [selectedCompliments, setSelectedCompliments] = useState(['🔥 Cleanest Fade', '⚡ Punctual Dispatch']);
+  const [selectedCompliments, setSelectedCompliments] = useState(['🚜 Deep Even Ploughing', '⚡ On-Time Field Arrival']);
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -104,9 +104,9 @@ export default function ReviewBarberScreen({ route, navigation }) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <View style={styles.heroCard}>
-        <Text style={styles.eyebrow}>TrimRide Reputation System</Text>
-        <Text style={styles.title}>Rate Your Experience</Text>
-        <Text style={styles.subtitle}>How was your {service} with {barberName} today? Your feedback elevates quality across the marketplace.</Text>
+        <Text style={styles.eyebrow}>AgriRide Fleet Reputation System</Text>
+        <Text style={styles.title}>Rate Operator Performance</Text>
+        <Text style={styles.subtitle}>How was your {service} with {barberName} today? Your feedback helps farmers across your region choose reliable machinery operators.</Text>
       </View>
 
       <View style={styles.section}>

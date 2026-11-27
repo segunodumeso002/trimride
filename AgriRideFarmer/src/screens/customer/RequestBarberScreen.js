@@ -15,10 +15,23 @@ const STYLE_PRESETS = [
   '5-Ton Farm-Gate to Market Haulage',
 ];
 
+const ACRE_OPTIONS = [1, 2, 5, 10, 25];
+const SOIL_CONDITIONS = [
+  { key: 'loamy', label: '🌱 Loamy / Soft', multiplier: 1.0 },
+  { key: 'clay', label: '🌧️ Heavy Clay (+15%)', multiplier: 1.15 },
+  { key: 'virgin', label: '🪨 Virgin / Rocky (+25%)', multiplier: 1.25 },
+];
+
 export default function RequestBarberScreen({ route, navigation }) {
   const { barber, serviceType } = route?.params || {};
   const resolvedBarberId = Number(barber?.barberId || barber?.id || barber?.barber_id || 0);
   const [service] = useState(serviceType || 'Tractor Ploughing & Ridging');
+  const [selectedAcres, setSelectedAcres] = useState(2);
+  const [soilKey, setSoilKey] = useState('loamy');
+  const activeSoil = SOIL_CONDITIONS.find(s => s.key === soilKey) || SOIL_CONDITIONS[0];
+  const baseRatePerAcre = service === 'harvesting' ? 28 : service === 'drone_spraying' ? 14 : service === 'haulage' ? 22 : 20;
+  const estimatedPrice = Math.round(selectedAcres * baseRatePerAcre * activeSoil.multiplier);
+  const estimatedHours = Math.max(1, (selectedAcres * 0.75 * activeSoil.multiplier).toFixed(1));
   const [loading, setLoading] = useState(false);
   const [queueLoading, setQueueLoading] = useState(true);
   const [waitingClients, setWaitingClients] = useState(Number(barber?.queue || 0));
@@ -119,7 +132,8 @@ export default function RequestBarberScreen({ route, navigation }) {
         }
       }
 
-      const combinedNotes = [selectedPreset, notes.trim()].filter(Boolean).join(' • ');
+      const acreageSummary = `${selectedAcres} Acre${selectedAcres > 1 ? 's' : ''} • ${activeSoil.label} • Est. $${estimatedPrice}`;
+      const combinedNotes = [acreageSummary, selectedPreset, notes.trim()].filter(Boolean).join(' • ');
 
       const bookingPayload = {
         barberId: resolvedBarberId,
@@ -166,16 +180,73 @@ export default function RequestBarberScreen({ route, navigation }) {
   return (
     <ScrollView style={styles.scrollContainer} contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
       <Text style={styles.title}>Request {barber.name}</Text>
-      <Text style={styles.info}>Live booking dispatch with style reference & PIN security.</Text>
+      <Text style={styles.info}>Live tractor & equipment dispatch with acreage pricing & 4-digit Field PIN security.</Text>
 
       <View style={styles.noticeCard}>
-        <Text style={styles.noticeTitle}>Before you confirm</Text>
-        <Text style={styles.noticeText}>We will generate a 4-digit verification PIN and show live queue updates right after your request is placed.</Text>
+        <Text style={styles.noticeTitle}>Before you confirm dispatch</Text>
+        <Text style={styles.noticeText}>We will generate a 4-digit Field Verification PIN. Share it with the tractor/equipment operator upon arrival at your farm gate to start work.</Text>
       </View>
 
       <View style={styles.optionCard}>
-        <Text style={styles.optionTitle}>Service</Text>
+        <Text style={styles.optionTitle}>Mechanization Service</Text>
         <Text style={styles.optionValue}>{service}</Text>
+      </View>
+
+      {/* Interactive Farm Acreage & Soil Condition Calculator */}
+      <View style={[styles.customCard, { borderColor: '#10B981', borderWidth: 1.5 }]}>
+        <Text style={styles.customCardTitle}>📐 Interactive Farm Acreage & Fuel Calculator</Text>
+        <Text style={styles.customCardSubtitle}>1. Select Farm Size (Acres):</Text>
+        <View style={styles.presetChipsRow}>
+          {ACRE_OPTIONS.map((acres) => {
+            const isSelected = selectedAcres === acres;
+            return (
+              <TouchableOpacity
+                key={acres}
+                style={[styles.presetChip, isSelected && styles.presetChipActive]}
+                onPress={() => {
+                  try { ReactNativeHapticFeedback.trigger('impactLight', { enableVibrateFallback: true }); } catch (_) {}
+                  setSelectedAcres(acres);
+                }}
+              >
+                <Text style={[styles.presetChipText, isSelected && styles.presetChipTextActive]}>
+                  {acres} {acres === 1 ? 'Acre' : 'Acres'}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        <Text style={[styles.customCardSubtitle, { marginTop: 12 }]}>2. Select Soil & Terrain Condition:</Text>
+        <View style={styles.presetChipsRow}>
+          {SOIL_CONDITIONS.map((soil) => {
+            const isSelected = soilKey === soil.key;
+            return (
+              <TouchableOpacity
+                key={soil.key}
+                style={[styles.presetChip, isSelected && styles.presetChipActive]}
+                onPress={() => {
+                  try { ReactNativeHapticFeedback.trigger('impactLight', { enableVibrateFallback: true }); } catch (_) {}
+                  setSoilKey(soil.key);
+                }}
+              >
+                <Text style={[styles.presetChipText, isSelected && styles.presetChipTextActive]}>
+                  {soil.label}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+
+        <View style={{ marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: '#E2E8F0', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <View>
+            <Text style={{ fontSize: 12, color: '#64748B', fontWeight: '700' }}>EST. TRACTOR FIELD TIME</Text>
+            <Text style={{ fontSize: 15, color: '#0F172A', fontWeight: '800' }}>⏱️ ~{estimatedHours} hrs ({selectedAcres} ac)</Text>
+          </View>
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={{ fontSize: 12, color: '#047857', fontWeight: '800' }}>EST. TOTAL FARE</Text>
+            <Text style={{ fontSize: 20, color: '#047857', fontWeight: '900' }}>${estimatedPrice}.00</Text>
+          </View>
+        </View>
       </View>
 
       {/* Optional Haircut Style Presets & Reference Photo Dropdown Accordion */}
@@ -266,12 +337,12 @@ export default function RequestBarberScreen({ route, navigation }) {
         ) : null}
       </View>
 
-      {/* Custom Haircut Notes Input */}
+      {/* Custom Farm Notes Input */}
       <View style={styles.customCard}>
-        <Text style={styles.customCardTitle}>📝 Barber Notes & Instructions</Text>
+        <Text style={styles.customCardTitle}>📝 Farm Access & Field Instructions</Text>
         <TextInput
           style={styles.notesInput}
-          placeholder="e.g. Skin fade sides, keep length on top, crisp beard line..."
+          placeholder="e.g. Enter via North farm road near river bridge, maize stalks cleared..."
           placeholderTextColor="#94A3B8"
           value={notes}
           onChangeText={setNotes}
@@ -282,8 +353,8 @@ export default function RequestBarberScreen({ route, navigation }) {
       </View>
 
       <View style={styles.optionCard}>
-        <Text style={styles.optionTitle}>Estimated Price</Text>
-        <Text style={styles.optionValue}>$18 - $25</Text>
+        <Text style={styles.optionTitle}>Estimated Mechanization Cost ({selectedAcres} Acres)</Text>
+        <Text style={styles.optionValue}>${estimatedPrice}.00 (Includes Fuel & Operator)</Text>
       </View>
 
       <View style={styles.optionCard}>

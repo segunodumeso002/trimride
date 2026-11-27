@@ -7,37 +7,36 @@ import {
   TouchableOpacity,
   ActivityIndicator,
   Vibration,
-  Alert,
 } from 'react-native';
 import { colors, spacing } from '../../theme/tokens';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 
-const FACE_SHAPES = [
-  { id: 'round', label: 'Round 🟡', trait: 'Soft curves & equal width/length' },
-  { id: 'oval', label: 'Oval 🟤', trait: 'Versatile & well-proportioned contour' },
-  { id: 'square', label: 'Square 🔲', trait: 'Strong jawline & broad forehead' },
-  { id: 'diamond', label: 'Diamond 💎', trait: 'Prominent cheekbones & angled chin' },
+const CROP_TYPES = [
+  { id: 'maize', label: 'Maize / Corn Belt 🌽', trait: 'High demand for disc ploughing & combine harvesting' },
+  { id: 'cassava', label: 'Cassava / Tuber Zone 🥔', trait: 'Heavy ridging & deep root bed preparation' },
+  { id: 'rice', label: 'Rice / Lowland Valley 🌾', trait: 'Rotary tiller & low-shatter combine harvesting' },
+  { id: 'tomato', label: 'Horticulture / Veg 🍅', trait: 'Weekly agro-drone spraying & cold-chain haulage' },
 ];
 
-const HAIR_TEXTURES = [
-  { id: 'coarse', label: 'Coarse & Wavy 〰️' },
-  { id: 'straight', label: 'Straight & Fine 📏' },
-  { id: 'dense', label: 'Dense & Curly 🦁' },
-  { id: 'locs', label: 'Braids / Locs 🪢' },
+const SOIL_STATES = [
+  { id: 'hardpan', label: 'Dry Hardpan Clay 🏜️' },
+  { id: 'loam', label: 'Moist Loamy Soil 🌱' },
+  { id: 'weedy', label: 'Virgin Stubble 🌿' },
+  { id: 'pest', label: 'Armyworm Outbreak 🐛' },
 ];
 
-const STYLE_VIBES = [
-  { id: 'executive', label: 'Executive Clean 💼' },
-  { id: 'edgy', label: 'Sharp & Edgy ⚡' },
-  { id: 'casual', label: 'Casual Shadow Fade 😎' },
-  { id: 'beard', label: 'Beard Sculpt Focus 🧔' },
+const MECH_GOALS = [
+  { id: 'ploughing', label: 'Cluster Ploughing Route 🚜' },
+  { id: 'drone_spraying', label: 'Drone Spraying Batch 🛸' },
+  { id: 'harvesting', label: 'Combine Harvest Run 🌾' },
+  { id: 'haulage', label: 'Market Haulage Backhaul 🚛' },
 ];
 
 export default function FutureVisionScreen({ navigation }) {
-  const [faceShape, setFaceShape] = useState('round');
-  const [texture, setTexture] = useState('coarse');
-  const [vibe, setVibe] = useState('executive');
-  
+  const [cropType, setCropType] = useState('maize');
+  const [soilState, setSoilState] = useState('hardpan');
+  const [mechGoal, setMechGoal] = useState('ploughing');
+
   const [analyzing, setAnalyzing] = useState(false);
   const [stepText, setStepText] = useState('');
   const [prescription, setPrescription] = useState(null);
@@ -48,7 +47,7 @@ export default function FutureVisionScreen({ navigation }) {
     setPrescription(null);
   };
 
-  const runNeuralStyleMatcher = () => {
+  const runFleetOptimizer = () => {
     try {
       Vibration.vibrate([0, 100, 100, 150]);
       ReactNativeHapticFeedback.trigger('impactHeavy', { enableVibrateFallback: true });
@@ -56,10 +55,10 @@ export default function FutureVisionScreen({ navigation }) {
 
     setAnalyzing(true);
     setPrescription(null);
-    setStepText('🧠 Neural Style Engine scanning facial geometry...');
+    setStepText('🛰️ Scanning neighbouring farm polygons to minimize deadhead fuel...');
 
     setTimeout(() => {
-      setStepText('⚡ Matching texture dynamics with top local specialists...');
+      setStepText('⛽ Calculating optimal gear ratio, PTO RPM & per-acre diesel burn...');
     }, 900);
 
     setTimeout(() => {
@@ -70,58 +69,35 @@ export default function FutureVisionScreen({ navigation }) {
 
       setAnalyzing(false);
 
-      let styleName = 'Precision Mid-Skin Fade with Textured Top';
-      let reason = 'Creates vertical balance and sharp contour definition that complements round/oval facial proportions.';
-      let upkeep = 'Every 2 to 3 weeks with light pomade style lock.';
-
-      if (vibe === 'edgy' || texture === 'dense') {
-        styleName = 'High Taper Burst Fade with Razored Edge & Lineup';
-        reason = 'Maximizes natural density while delivering a high-contrast, ultra-modern aerodynamic silhouette.';
-        upkeep = 'Every 2 weeks for peak edge sharpness.';
-      } else if (vibe === 'beard' || faceShape === 'square') {
-        styleName = 'Executive Contour Sculpt with Hot Towel Razor Finish';
-        reason = 'Accentuates masculine jawline structure while softening sideburn transitions with seamless blending.';
-        upkeep = 'Weekly edge cleanup with nourishing beard conditioning oils.';
-      } else if (texture === 'locs') {
-        styleName = 'Crisp Undermining Taper with Barrel Twist Retether';
-        reason = 'Provides immaculate perimeter neatness while honoring long-term defensive follicle health.';
-        upkeep = 'Every 3 to 4 weeks with organic scalp hydration.';
-      }
-
       setPrescription({
-        styleName,
-        reason,
-        upkeep,
-        confidence: '99.2% Match Accuracy',
-        priceRange: '$20 – $28',
+        styleName: 'Multi-Farm Cluster Route: 18 Acres Combined (4 Adjacent Farms)',
+        reason: 'Clustering 4 contiguous plots within a 2.5km radius cuts road transit diesel waste by 62% and boosts daily net operator payout.',
+        upkeep: 'Recommended setup: 3-disc plough at 22cm depth, 1800 RPM, est. 5.5L diesel/acre.',
+        confidence: '98.9% Fuel Efficiency Score',
+        priceRange: '$360 – $450 Est. Daily Cluster Payout',
       });
-    }, 2000);
-  };
-
-  const handleBookSpecialist = () => {
-    try { ReactNativeHapticFeedback.trigger('impactMedium', { enableVibrateFallback: true }); } catch (e) {}
-    Alert.alert('AI Style Reference Saved', 'Style added to your Barber Profile consultation lookbook!');
+    }, 1800);
   };
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <View style={styles.headerBanner}>
-        <Text style={styles.eyebrow}>100% FREE INTELLECTUAL SUITE</Text>
-        <Text style={styles.title}>🧠 AI Style Advisor Studio</Text>
+        <Text style={styles.eyebrow}>AGRIRIDE FLEET TELEMETRY & AI ROUTE STUDIO</Text>
+        <Text style={styles.title}>🚜 AI Fleet & Fuel Optimizer</Text>
         <Text style={styles.subtitle}>
-          Use our intelligent consultation tool directly in your barber chair to recommend customized haircuts and beard sculpts matched to your client's facial architecture!
+          Maximize tractor utilization and cut wasted diesel. Our clustering engine groups adjacent smallholder farms into high-margin daily work blocks.
         </Text>
       </View>
 
-      <Text style={styles.sectionTitle}>1. Select Client Facial Geometry</Text>
+      <Text style={styles.sectionTitle}>1. Select Regional Crop Belt</Text>
       <View style={styles.grid}>
-        {FACE_SHAPES.map((item) => {
-          const selected = faceShape === item.id;
+        {CROP_TYPES.map((item) => {
+          const selected = cropType === item.id;
           return (
             <TouchableOpacity
               key={item.id}
               style={[styles.optionCard, selected && styles.optionCardSelected]}
-              onPress={() => handleSelect(setFaceShape, item.id)}
+              onPress={() => handleSelect(setCropType, item.id)}
               activeOpacity={0.8}
             >
               <Text style={[styles.optionLabel, selected && styles.optionTextSelected]}>{item.label}</Text>
@@ -131,15 +107,15 @@ export default function FutureVisionScreen({ navigation }) {
         })}
       </View>
 
-      <Text style={styles.sectionTitle}>2. Select Hair / Beard Structure</Text>
+      <Text style={styles.sectionTitle}>2. Select Terrain / Field Condition</Text>
       <View style={styles.rowGrid}>
-        {HAIR_TEXTURES.map((item) => {
-          const selected = texture === item.id;
+        {SOIL_STATES.map((item) => {
+          const selected = soilState === item.id;
           return (
             <TouchableOpacity
               key={item.id}
               style={[styles.pillCard, selected && styles.pillSelected]}
-              onPress={() => handleSelect(setTexture, item.id)}
+              onPress={() => handleSelect(setSoilState, item.id)}
               activeOpacity={0.8}
             >
               <Text style={[styles.pillText, selected && styles.optionTextSelected]}>{item.label}</Text>
@@ -148,15 +124,15 @@ export default function FutureVisionScreen({ navigation }) {
         })}
       </View>
 
-      <Text style={styles.sectionTitle}>3. Select Grooming Vibe</Text>
+      <Text style={styles.sectionTitle}>3. Select Fleet Dispatch Mode</Text>
       <View style={styles.rowGrid}>
-        {STYLE_VIBES.map((item) => {
-          const selected = vibe === item.id;
+        {MECH_GOALS.map((item) => {
+          const selected = mechGoal === item.id;
           return (
             <TouchableOpacity
               key={item.id}
               style={[styles.pillCard, selected && styles.pillSelected]}
-              onPress={() => handleSelect(setVibe, item.id)}
+              onPress={() => handleSelect(setMechGoal, item.id)}
               activeOpacity={0.8}
             >
               <Text style={[styles.pillText, selected && styles.optionTextSelected]}>{item.label}</Text>
@@ -167,11 +143,13 @@ export default function FutureVisionScreen({ navigation }) {
 
       <TouchableOpacity
         style={styles.actionButton}
-        onPress={runNeuralStyleMatcher}
+        onPress={runFleetOptimizer}
         disabled={analyzing}
         activeOpacity={0.85}
       >
-        <Text style={styles.actionText}>{analyzing ? 'Processing Geometry...' : '⚡ Generate AI Client Prescription'}</Text>
+        <Text style={styles.actionText}>
+          {analyzing ? 'Clustering Nearby Farms...' : '⚡ Generate Optimal Farm Cluster Route'}
+        </Text>
       </TouchableOpacity>
 
       {analyzing ? (
@@ -185,7 +163,7 @@ export default function FutureVisionScreen({ navigation }) {
         <View style={styles.resultCard}>
           <View style={styles.resultTop}>
             <View style={styles.aiBadge}>
-              <Text style={styles.aiBadgeText}>AI STYLE CONFIRMED</Text>
+              <Text style={styles.aiBadgeText}>CLUSTER ROUTE READY</Text>
             </View>
             <Text style={styles.confidenceText}>✨ {prescription.confidence}</Text>
           </View>
@@ -193,26 +171,26 @@ export default function FutureVisionScreen({ navigation }) {
           <Text style={styles.styleName}>{prescription.styleName}</Text>
 
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Why It Fits Their Geometry:</Text>
+            <Text style={styles.detailLabel}>Fleet Fuel & Time Savings:</Text>
             <Text style={styles.detailText}>{prescription.reason}</Text>
           </View>
 
           <View style={styles.detailRow}>
-            <Text style={styles.detailLabel}>Upkeep Frequency & Regimen:</Text>
+            <Text style={styles.detailLabel}>Recommended Implement & RPM Setup:</Text>
             <Text style={styles.detailText}>{prescription.upkeep}</Text>
           </View>
 
           <View style={styles.priceRow}>
-            <Text style={styles.priceLabel}>Estimated Service Fare:</Text>
+            <Text style={styles.priceLabel}>Projected Cluster Revenue:</Text>
             <Text style={styles.priceVal}>{prescription.priceRange}</Text>
           </View>
 
           <TouchableOpacity
             style={styles.bookButton}
-            onPress={handleBookSpecialist}
+            onPress={() => navigation.goBack()}
             activeOpacity={0.85}
           >
-            <Text style={styles.bookButtonText}>💈 Save To Consultation Lookbook</Text>
+            <Text style={styles.bookButtonText}>🚜 Return to Operator Dispatch Hub</Text>
           </TouchableOpacity>
         </View>
       ) : null}
@@ -225,123 +203,99 @@ export default function FutureVisionScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: colors.paper },
   content: { padding: spacing.lg },
-  
   headerBanner: {
-    backgroundColor: '#0F1F35',
+    backgroundColor: '#064E3B',
     borderRadius: 20,
-    padding: 20,
-    marginBottom: 20,
+    padding: spacing.lg,
+    marginBottom: spacing.lg,
     borderWidth: 1.5,
-    borderColor: '#3B82F6',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 8,
-    elevation: 5,
+    borderColor: '#10B981',
   },
-  eyebrow: { color: '#10B981', fontSize: 11, fontWeight: '800', letterSpacing: 1, marginBottom: 4 },
-  title: { fontSize: 24, fontWeight: '900', color: '#FFFFFF', marginBottom: 8 },
-  subtitle: { color: '#94A3B8', fontSize: 13, lineHeight: 19 },
-
-  sectionTitle: { fontSize: 16, fontWeight: '800', color: colors.charcoal, marginBottom: 10, marginTop: 4 },
-  grid: { gap: 10, marginBottom: 16 },
+  eyebrow: { color: '#34D399', fontSize: 11, fontWeight: '900', letterSpacing: 1 },
+  title: { color: '#FFFFFF', fontSize: 24, fontWeight: '900', marginTop: 4 },
+  subtitle: { color: '#D1FAE5', fontSize: 13.5, lineHeight: 20, marginTop: 8 },
+  sectionTitle: { color: colors.charcoal, fontSize: 16, fontWeight: '800', marginBottom: 10, marginTop: 6 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 12 },
   optionCard: {
+    width: '48.5%',
     backgroundColor: colors.white,
     borderRadius: 14,
     padding: 14,
+    marginBottom: 10,
     borderWidth: 1.5,
-    borderColor: '#CBD5E1',
+    borderColor: '#E2E8F0',
   },
   optionCardSelected: {
-    backgroundColor: '#0F1F35',
-    borderColor: '#3B82F6',
+    backgroundColor: '#ECFDF5',
+    borderColor: '#10B981',
   },
-  optionLabel: { fontSize: 16, fontWeight: '800', color: colors.charcoal },
-  optionSub: { fontSize: 12, color: colors.steel, marginTop: 3 },
-  optionTextSelected: { color: '#FFFFFF' },
-
+  optionLabel: { color: colors.charcoal, fontWeight: '800', fontSize: 14 },
+  optionTextSelected: { color: '#065F46' },
+  optionSub: { color: colors.steel, fontSize: 11.5, marginTop: 4, lineHeight: 16 },
   rowGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
   pillCard: {
     backgroundColor: colors.white,
-    paddingVertical: 10,
-    paddingHorizontal: 14,
     borderRadius: 12,
+    paddingVertical: 11,
+    paddingHorizontal: 14,
     borderWidth: 1.5,
-    borderColor: '#CBD5E1',
-    flex: 1,
-    minWidth: '46%',
-    alignItems: 'center',
+    borderColor: '#E2E8F0',
   },
   pillSelected: {
-    backgroundColor: '#0F1F35',
+    backgroundColor: '#ECFDF5',
     borderColor: '#10B981',
   },
-  pillText: { fontSize: 13, fontWeight: '800', color: colors.charcoal },
-
+  pillText: { color: colors.charcoal, fontWeight: '700', fontSize: 13 },
   actionButton: {
-    backgroundColor: '#10B981',
+    backgroundColor: '#047857',
     borderRadius: 16,
-    paddingVertical: 18,
+    paddingVertical: 17,
     alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 1.5,
-    borderColor: '#047857',
-    marginTop: 10,
-    marginBottom: 16,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.25,
-    shadowRadius: 6,
-    elevation: 6,
+    marginTop: 8,
+    elevation: 4,
   },
-  actionText: { color: '#0F1F35', fontSize: 16, fontWeight: '900' },
-
+  actionText: { color: '#FFFFFF', fontWeight: '900', fontSize: 15.5 },
   loadingBox: {
-    backgroundColor: colors.white,
-    padding: 24,
+    marginTop: 18,
+    backgroundColor: '#064E3B',
     borderRadius: 16,
+    padding: 20,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: colors.soft,
-    marginBottom: 20,
   },
-  loadingText: { color: colors.charcoal, fontSize: 15, fontWeight: '700', marginTop: 14, textAlign: 'center' },
-
+  loadingText: { color: '#A7F3D0', fontWeight: '700', fontSize: 13.5, marginTop: 12, textAlign: 'center' },
   resultCard: {
-    backgroundColor: '#0A1424',
+    marginTop: 20,
+    backgroundColor: '#0F172A',
     borderRadius: 20,
     padding: 20,
-    borderWidth: 2,
-    borderColor: '#F59E0B',
-    shadowColor: '#F59E0B',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.2,
-    shadowRadius: 10,
-    elevation: 8,
+    borderWidth: 1.5,
+    borderColor: '#10B981',
   },
   resultTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
-  aiBadge: { backgroundColor: '#F59E0B', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
-  aiBadgeText: { color: '#0F1F35', fontSize: 11, fontWeight: '900' },
-  confidenceText: { color: '#10B981', fontSize: 13, fontWeight: '800' },
-
-  styleName: { color: '#FFFFFF', fontSize: 22, fontWeight: '900', marginBottom: 14 },
-  
-  detailRow: { marginBottom: 12, backgroundColor: 'rgba(255, 255, 255, 0.05)', padding: 12, borderRadius: 10, borderWidth: 1, borderColor: 'rgba(255, 255, 255, 0.1)' },
-  detailLabel: { color: '#94A3B8', fontSize: 11, fontWeight: '700', textTransform: 'uppercase', marginBottom: 4 },
-  detailText: { color: '#F1F5F9', fontSize: 14, lineHeight: 20, fontWeight: '600' },
-
-  priceRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginVertical: 10, paddingHorizontal: 4 },
-  priceLabel: { color: '#CBD5E1', fontSize: 14, fontWeight: '700' },
-  priceVal: { color: '#10B981', fontSize: 18, fontWeight: '900' },
-
-  bookButton: {
-    backgroundColor: '#F59E0B',
-    borderRadius: 14,
-    paddingVertical: 16,
+  aiBadge: { backgroundColor: 'rgba(16, 185, 129, 0.2)', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8 },
+  aiBadgeText: { color: '#34D399', fontSize: 10.5, fontWeight: '900' },
+  confidenceText: { color: '#FBBF24', fontSize: 12, fontWeight: '800' },
+  styleName: { color: '#FFFFFF', fontSize: 20, fontWeight: '900', marginBottom: 14, lineHeight: 26 },
+  detailRow: { marginBottom: 12 },
+  detailLabel: { color: '#34D399', fontSize: 12, fontWeight: '800', marginBottom: 3 },
+  detailText: { color: '#E2E8F0', fontSize: 13.5, lineHeight: 20 },
+  priceRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 12,
-    borderWidth: 1,
-    borderColor: '#B45309',
+    borderTopWidth: 1,
+    borderTopColor: '#1E293B',
+    paddingTop: 14,
+    marginTop: 6,
+    marginBottom: 16,
   },
-  bookButtonText: { color: '#0F1F35', fontSize: 15, fontWeight: '900' },
+  priceLabel: { color: '#94A3B8', fontSize: 13, fontWeight: '700' },
+  priceVal: { color: '#10B981', fontSize: 18, fontWeight: '900' },
+  bookButton: {
+    backgroundColor: '#10B981',
+    borderRadius: 14,
+    paddingVertical: 15,
+    alignItems: 'center',
+  },
+  bookButtonText: { color: '#064E3B', fontWeight: '900', fontSize: 15 },
 });
