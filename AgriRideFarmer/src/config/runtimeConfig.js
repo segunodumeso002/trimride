@@ -1,9 +1,9 @@
 import { Platform } from 'react-native';
 
 const DEV_SOCKET_BASE_BY_PLATFORM = {
-  android: 'http://barber-env.eba-ms3zgfkh.us-east-2.elasticbeanstalk.com',
-  ios: 'http://barber-env.eba-ms3zgfkh.us-east-2.elasticbeanstalk.com',
-  default: 'http://barber-env.eba-ms3zgfkh.us-east-2.elasticbeanstalk.com',
+  android: 'http://agriride-env.us-east-2.elasticbeanstalk.com',
+  ios: 'http://agriride-env.us-east-2.elasticbeanstalk.com',
+  default: 'http://agriride-env.us-east-2.elasticbeanstalk.com',
 };
 
 const ENV_PRESETS = {
@@ -15,7 +15,7 @@ const ENV_PRESETS = {
     socketBaseUrl: 'https://staging-api.trimride.app',
   },
   production: {
-    socketBaseUrl: 'http://barber-env.eba-ms3zgfkh.us-east-2.elasticbeanstalk.com',
+    socketBaseUrl: 'http://agriride-env.us-east-2.elasticbeanstalk.com',
   },
 };
 
